@@ -31,7 +31,7 @@ window.PROFILE = {
     backgroundImage: "images/profile-bg.jpg",
 
     // Plain number. Not calculated.
-    age: 26,
+    age: 25,
 
     // Full calendar years before the current year, counted from self-taught study in 2023.
     experienceSinceYear: 2023,
