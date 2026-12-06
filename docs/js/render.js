@@ -26,7 +26,7 @@
         var header = document.getElementById("global_header");
         var footer = document.getElementById("site_footer");
         if (header) header.replaceChildren(renderHeader(data));
-        content.replaceChildren(renderProfile(data), renderSkills(data), renderExperience(data), renderShowcase(data), renderProjects(data), renderBlog(data), renderNewsletter(data), renderContact(data));
+        content.replaceChildren(renderProfile(data), renderSkills(data), renderExperience(data), renderEducation(data), renderShowcase(data), renderProjects(data), renderBlog(data), renderNewsletter(data), renderContact(data));
         if (footer) footer.replaceChildren(renderFooter(data));
         wirePrint();
     }
@@ -140,21 +140,39 @@
     }
 
     function renderExperience(data) {
-        var jobs = data.experience || [];
-        if (!jobs.length) return document.createDocumentFragment();
+        return renderTimeline(data.experience || [], {
+            id: "experience",
+            heading: data.headings.experience,
+            bulletLabel: data.headings.achievements,
+            playtime: true
+        });
+    }
+
+    function renderEducation(data) {
+        return renderTimeline(data.education || [], {
+            id: "education",
+            heading: data.headings.education || "Education",
+            bulletLabel: data.headings.achievements,
+            playtime: false
+        });
+    }
+
+    function renderTimeline(items, options) {
+        if (!items.length) return document.createDocumentFragment();
 
         var section = el("section", "main_section panel");
-        section.id = "experience";
-        section.append(el("h2", "section_header", data.headings.experience));
+        section.id = options.id;
+        section.append(el("h2", "section_header", options.heading));
         var timeline = el("div", "experience_timeline");
 
-        jobs.forEach(function (job) {
+        items.forEach(function (job) {
             var item = el("details", "experience_item");
             var summary = el("summary", "exp_header");
             var heading = el("span", "exp_heading");
             heading.append(el("span", "exp_title", job.title));
-            heading.append(el("span", "exp_company", job.company));
-            heading.append(el("span", "exp_playtime", playtimeLabel(job)));
+            if (job.company) heading.append(el("span", "exp_company", job.company));
+            var meta = options.playtime ? playtimeLabel(job) : (job.period || "");
+            if (meta) heading.append(el("span", "exp_playtime", meta));
             summary.append(heading);
             item.append(summary);
 
@@ -168,7 +186,7 @@
             }
             if (job.achievements && job.achievements.length) {
                 var achievements = el("div", "exp_achievements");
-                achievements.append(el("strong", null, data.headings.achievements));
+                achievements.append(el("strong", null, options.bulletLabel));
                 var list = el("ul");
                 job.achievements.forEach(function (entry) {
                     list.append(el("li", null, entry));
@@ -313,6 +331,7 @@
             if (item.href === "#achievements" && !(data.showcase || []).length) return false;
             if (item.href === "#skills" && !(data.skills || []).length) return false;
             if (item.href === "#experience" && !(data.experience || []).length) return false;
+            if (item.href === "#education" && !(data.education || []).length) return false;
             if (item.href === "#blog" && !sectionOn(data.blog)) return false;
             if (item.href === "#contact" && !(data.contact || []).length) return false;
             return true;
@@ -340,28 +359,93 @@
 
     function playtimeLabel(job) {
         var parts = [];
-        if (job.period) parts.push(job.period);
-        var since = Number.isInteger(job.since) ? job.since : null;
-        var now = new Date().getFullYear();
-        if (since && since >= 1900 && since <= now) {
-            var years = now - since;
-            if (years > 0) parts.push(years + (years === 1 ? " yr" : " yrs") + " on record");
-            else parts.push("playing since " + since);
-        } else if (/present/i.test(job.period || "")) {
-            parts.push("currently playing");
-        }
+        if (job.type) parts.push(job.type);
+        var range = rangeLabel(job);
+        if (range) parts.push(range);
+        var record = recordLabel(job);
+        if (record) parts.push(record);
         return parts.join(" \u00b7 ");
+    }
+
+    function rangeLabel(job) {
+        var start = parseMonth(job.start);
+        if (!start) return job.period || "";
+        var end = presentEnd(job) ? null : parseMonth(job.end);
+        var endText = end ? monthName(end.month) + " " + end.year : "Present";
+        return monthName(start.month) + " " + start.year + " \u2013 " + endText;
+    }
+
+    function recordLabel(job) {
+        var months = spanMonths(job);
+        if (!months) return "";
+        return formatDuration(months) + " on record";
+    }
+
+    function spanMonths(job) {
+        var start = parseMonth(job.start);
+        var end = cappedEnd(job);
+        if (!start || !end) return null;
+        var months = monthIndex(end) - monthIndex(start) + 1;
+        if (months < 1) return null;
+        return months;
+    }
+
+    function cappedEnd(job) {
+        var today = currentMonth();
+        if (presentEnd(job)) return today;
+        var end = parseMonth(job.end);
+        if (!end) return null;
+        return monthIndex(end) > monthIndex(today) ? today : end;
+    }
+
+    function presentEnd(job) {
+        return job.end == null || /^present$/i.test(String(job.end));
+    }
+
+    function currentMonth() {
+        var today = new Date();
+        return { year: today.getFullYear(), month: today.getMonth() + 1 };
+    }
+
+    function parseMonth(value) {
+        if (typeof value !== "string") return null;
+        var match = /^(\d{4})-(\d{2})$/.exec(value.trim());
+        if (!match) return null;
+        var year = Number(match[1]);
+        var month = Number(match[2]);
+        if (year < 1900 || year > 2100 || month < 1 || month > 12) return null;
+        return { year: year, month: month };
+    }
+
+    function monthIndex(part) {
+        return part.year * 12 + part.month;
+    }
+
+    function monthName(month) {
+        return ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][month - 1];
+    }
+
+    function formatDuration(months) {
+        if (months < 12) return months + (months === 1 ? " mo" : " mos");
+        var years = Math.floor(months / 12);
+        var rem = months % 12;
+        if (rem === 0) return years + (years === 1 ? " yr" : " yrs");
+        if (rem === 6) return years + ".5 yrs";
+        return years + (years === 1 ? " yr " : " yrs ") + rem + (rem === 1 ? " mo" : " mos");
     }
 
     function unlockLabel(value) {
         var year = typeof value === "number" ? value : parseInt(value, 10);
-        if (year === 2023 || year === 2024 || year === 2026) return "Unlocked " + year;
+        var now = new Date().getFullYear();
+        if (Number.isInteger(year) && year >= 1900 && year <= now) return "Unlocked " + year;
         return "Unlocked";
     }
 
     function iconSvg(name) {
         var paths = {
             code: "M8 9 L5 12 L8 15 M16 9 L19 12 L16 15 M13 7 L11 17",
+            flag: "M6 4 V20 M6 5 H16 L13 8.5 L16 12 H6",
+            case: "M8 8 V6.5 H16 V8 M5 8 H19 V19 H5 Z M5 12 H19",
             study: "M4 8 L12 5 L20 8 L12 11 Z M7 9.5 V15 C9 16.4 15 16.4 17 15 V9.5",
             bot: "M9 10 H15 V16 H9 Z M12 10 V7 M10 7 H14 M10.5 13 H10.6 M13.5 13 H13.6",
             data: "M6 17 V12 M12 17 V7 M18 17 V10",
@@ -471,10 +555,12 @@
     }
 
     function displayedYears(data) {
-        var start = data.experienceSinceYear;
-        var now = new Date().getFullYear();
-        if (!Number.isInteger(start) || start < 1900 || start > now) return null;
-        return now - start;
+        var start = parseMonth(data.experienceSince);
+        var today = currentMonth();
+        if (!start) return null;
+        var months = monthIndex(today) - monthIndex(start) + 1;
+        if (months < 1) return null;
+        return formatDuration(months);
     }
 
     function applyBackground(path) {

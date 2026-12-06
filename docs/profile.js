@@ -33,8 +33,8 @@ window.PROFILE = {
     // Plain number. Not calculated.
     age: 25,
 
-    // Full calendar years before the current year, counted from self-taught study in 2023.
-    experienceSinceYear: 2023,
+    // Dev work starts here. The years-of-experience stat is computed from this month.
+    experienceSince: "2023-11",
 
     // level is a relative rank from 1 to 5. Edit it freely.
     // 4 = fundamentals practiced since 2023. 3 = bootcamp stack. 2 = listed or newer tools.
@@ -64,14 +64,15 @@ window.PROFILE = {
         { name: "Process Automation", level: 2 }
     ],
 
-    // `since` is a start year already used on the page. Playtime is current year minus `since`.
-    // `impact` stays qualitative until real figures are added.
+    // start and end are YYYY-MM. end: null means Present and keeps growing.
+    // Playtime is the inclusive month span, never a year guessed from somewhere else.
     experience: [
         {
             title: "Automation & Data Tools",
             company: "International retail company",
-            period: "Present",
-            since: 2023,
+            type: "Full-time",
+            start: "2026-04",
+            end: null,
             impact: "Automated repetitive data entry so batches that took a person most of a day now run in the background.",
             description: "Build internal automation and data tools that cut manual work and catch errors early.",
             achievements: [
@@ -80,10 +81,43 @@ window.PROFILE = {
             ]
         },
         {
+            title: "Full-Stack Web Developer",
+            company: "Freelance",
+            start: "2023-11",
+            end: "2026-04",
+            achievements: [
+                "Built responsive websites and web apps with HTML, CSS, JavaScript, React, Node.js/Express, and PostgreSQL.",
+                "Built REST APIs with authentication."
+            ]
+        },
+        {
+            title: "Karting Operations Specialist & Website Manager",
+            company: "KARDIKESKUS OÜ, Estonia",
+            type: "Seasonal",
+            start: "2017-04",
+            end: "2025-10",
+            achievements: [
+                "Ran day-to-day karting track operations and customer service.",
+                "Managed the company website."
+            ]
+        },
+        {
+            title: "Computer & IT Support Technician (Internship)",
+            company: "Estonian Ministry of the Interior",
+            type: "Internship",
+            start: "2019-10",
+            end: "2020-01",
+            achievements: [
+                "Hardware and software support and troubleshooting for staff."
+            ]
+        }
+    ],
+
+    education: [
+        {
             title: "Web Developer",
             company: "Complete Web Development Bootcamp",
-            period: "2024 - 2026",
-            since: 2024,
+            period: "2024 – 2026",
             impact: "Turned the course into hands-on full-stack projects.",
             description: "Completed comprehensive full-stack web development bootcamp covering modern web technologies. Built 32+ projects including full-stack applications, REST APIs, and React applications. Gained hands-on experience with frontend, backend, databases, and deployment.",
             achievements: [
@@ -98,8 +132,7 @@ window.PROFILE = {
         {
             title: "Self-Taught Developer",
             company: "Independent Study",
-            period: "2023 - 2026",
-            since: 2023,
+            period: "2023 – 2026",
             impact: "Built a foundation in HTML, CSS, and JavaScript.",
             description: "Learned web development fundamentals through self-study, focusing on HTML, CSS, and JavaScript. Built responsive websites and completed coding challenges to strengthen foundational skills.",
             achievements: [
@@ -114,15 +147,17 @@ window.PROFILE = {
     // Public projects only. An empty list hides the Projects section and its nav link.
     projects: [],
 
-    // unlocked is 2023, 2024, or 2026, or omit it.
+    // unlocked is a year, or omit it.
     showcase: [
-        { icon: "code", title: "Hello, World", description: "Started coding.", unlocked: 2023 },
+        { icon: "code", title: "Hello, World", description: "Wrote my first Python.", unlocked: 2017 },
+        { icon: "flag", title: "Pit Crew", description: "8 seasons in karting operations, 2017–2025.", unlocked: 2025 },
+        { icon: "case", title: "Freelancer", description: "First freelance web client.", unlocked: 2023 },
         { icon: "study", title: "Bootcamp Grinder", description: "Completed a full-stack course.", unlocked: 2024 },
-        { icon: "bot", title: "First Bot Shipped", description: "Shipped a desktop automation bot." },
-        { icon: "data", title: "Data Wrangler", description: "Built BigQuery data pipelines." },
-        { icon: "web", title: "Web Crawler", description: "Shipped a web scraper." },
-        { icon: "shield", title: "Safety Net", description: "Added automated error checks." },
-        { icon: "save", title: "Backup Hero", description: "Automated spreadsheet backups." }
+        { icon: "bot", title: "First Bot Shipped", description: "Shipped a desktop automation bot.", unlocked: 2026 },
+        { icon: "data", title: "Data Wrangler", description: "Built BigQuery data pipelines.", unlocked: 2026 },
+        { icon: "web", title: "Web Crawler", description: "Shipped a web scraper.", unlocked: 2026 },
+        { icon: "shield", title: "Safety Net", description: "Added automated error checks.", unlocked: 2026 },
+        { icon: "save", title: "Backup Hero", description: "Automated spreadsheet backups.", unlocked: 2026 }
     ],
 
     // Set enabled to true to show this section again.
@@ -153,6 +188,7 @@ window.PROFILE = {
         { label: "Home", href: "#top" },
         { label: "Skills", href: "#skills" },
         { label: "Experience", href: "#experience" },
+        { label: "Education", href: "#education" },
         { label: "Achievements", href: "#achievements" },
         { label: "Projects", href: "#projects" },
         { label: "Blog", href: "#blog" },
@@ -162,6 +198,7 @@ window.PROFILE = {
     headings: {
         skills: "Skills",
         experience: "Experience",
+        education: "Education",
         showcase: "Achievements",
         projects: "Projects",
         blog: "Blog & Journal",
