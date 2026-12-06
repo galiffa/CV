@@ -20,13 +20,13 @@
         document.title = data.documentTitle || data.name;
         setMeta("description", data.description);
         setMeta("author", data.name);
-        setMeta("keywords", ["web developer", "full stack developer", "portfolio", data.name].concat(data.skills || []).join(", "));
+        setMeta("keywords", ["web developer", "portfolio", data.name].concat(skillNames(data.skills)).join(", "));
         applyBackground(data.backgroundImage);
 
         var header = document.getElementById("global_header");
         var footer = document.getElementById("site_footer");
         if (header) header.replaceChildren(renderHeader(data));
-        content.replaceChildren(renderProfile(data), renderSkills(data), renderExperience(data), renderProjects(data), renderBlog(data), renderNewsletter(data), renderContact(data));
+        content.replaceChildren(renderProfile(data), renderSkills(data), renderExperience(data), renderEducation(data), renderShowcase(data), renderProjects(data), renderBlog(data), renderNewsletter(data), renderContact(data));
         if (footer) footer.replaceChildren(renderFooter(data));
         wirePrint();
     }
@@ -89,10 +89,11 @@
         var name = el("div", "profile_name");
         name.append(el("h1", null, data.name));
         name.append(el("p", "tagline", data.tagline));
+        if (data.about) name.append(el("p", "about", data.about));
         copy.append(name);
 
         var stats = el("div", "profile_stats");
-        stats.append(stat("Age", String(displayedAge(data))));
+        if (data.age != null && data.age !== "") stats.append(stat("Age", String(data.age)));
         var years = displayedYears(data);
         if (years !== null) stats.append(stat("Years Experience", String(years)));
         copy.append(stats);
@@ -114,57 +115,78 @@
         var skills = data.skills || [];
         if (!skills.length) return document.createDocumentFragment();
 
-        var section = el("section", "skills_panel panel");
+        var section = el("section", "main_section panel");
         section.id = "skills";
-        section.setAttribute("aria-label", data.headings.skills);
-
-        var toolbar = el("div", "skills_toolbar");
-        toolbar.append(el("h2", "section_header", data.headings.skills));
-        var pause = el("button", "conveyor-pause", "Pause");
-        pause.type = "button";
-        pause.setAttribute("aria-pressed", "false");
-        toolbar.append(pause);
-        section.append(toolbar);
-
-        var conveyor = el("div", "skills_conveyor");
-        var track = el("div", "conveyor_track");
-        track.append(skillList(skills, false));
-        track.append(skillList(skills, true));
-        conveyor.append(track);
-        section.append(conveyor);
-
-        pause.addEventListener("click", function () {
-            var paused = conveyor.classList.toggle("is-paused");
-            pause.setAttribute("aria-pressed", paused ? "true" : "false");
-            pause.textContent = paused ? "Play" : "Pause";
+        section.append(el("h2", "section_header", data.headings.skills));
+        var grid = el("ul", "badge_grid");
+        skills.forEach(function (skill) {
+            var name = skillName(skill);
+            if (!name) return;
+            var level = skillLevel(skill);
+            var card = el("li", "skill_badge");
+            card.append(el("span", "skill_badge_name", name));
+            if (level) {
+                card.append(el("span", "skill_level", "Lv. " + level));
+                var xp = el("span", "xp");
+                xp.setAttribute("data-level", String(level));
+                xp.setAttribute("aria-hidden", "true");
+                xp.append(el("span", "xp_fill"));
+                card.append(xp);
+            }
+            grid.append(card);
         });
+        section.append(grid);
         return section;
     }
 
     function renderExperience(data) {
-        var jobs = data.experience || [];
-        if (!jobs.length) return document.createDocumentFragment();
+        return renderTimeline(data.experience || [], {
+            id: "experience",
+            heading: data.headings.experience,
+            bulletLabel: data.headings.achievements,
+            playtime: true
+        });
+    }
+
+    function renderEducation(data) {
+        return renderTimeline(data.education || [], {
+            id: "education",
+            heading: data.headings.education || "Education",
+            bulletLabel: data.headings.achievements,
+            playtime: false
+        });
+    }
+
+    function renderTimeline(items, options) {
+        if (!items.length) return document.createDocumentFragment();
 
         var section = el("section", "main_section panel");
-        section.id = "experience";
-        section.append(el("h2", "section_header", data.headings.experience));
+        section.id = options.id;
+        section.append(el("h2", "section_header", options.heading));
         var timeline = el("div", "experience_timeline");
 
-        jobs.forEach(function (job) {
+        items.forEach(function (job) {
             var item = el("details", "experience_item");
             var summary = el("summary", "exp_header");
             var heading = el("span", "exp_heading");
             heading.append(el("span", "exp_title", job.title));
-            heading.append(el("span", "exp_company", job.company));
-            heading.append(el("span", "exp_period", job.period));
+            if (job.company) heading.append(el("span", "exp_company", job.company));
+            var meta = options.playtime ? playtimeLabel(job) : (job.period || "");
+            if (meta) heading.append(el("span", "exp_playtime", meta));
             summary.append(heading);
             item.append(summary);
 
             var body = el("div", "exp_content");
             if (job.description) body.append(el("p", "exp_description", job.description));
+            if (job.impact) {
+                var impact = el("p", "exp_impact");
+                impact.append(el("strong", null, "Impact"));
+                impact.append(document.createTextNode(" " + job.impact));
+                body.append(impact);
+            }
             if (job.achievements && job.achievements.length) {
                 var achievements = el("div", "exp_achievements");
-                achievements.append(el("strong", null, data.headings.achievements));
+                achievements.append(el("strong", null, options.bulletLabel));
                 var list = el("ul");
                 job.achievements.forEach(function (entry) {
                     list.append(el("li", null, entry));
@@ -177,6 +199,33 @@
         });
 
         section.append(timeline);
+        return section;
+    }
+
+    function renderShowcase(data) {
+        var items = data.showcase || [];
+        if (!items.length) return document.createDocumentFragment();
+
+        var section = el("section", "main_section panel");
+        section.id = "achievements";
+        var header = el("div", "showcase_header");
+        header.append(el("h2", "section_header", data.headings.showcase || "Achievements"));
+        header.append(el("p", "showcase_count", items.length + " unlocked"));
+        section.append(header);
+
+        var grid = el("ul", "ach_grid");
+        items.forEach(function (item) {
+            var tile = el("li", "ach_tile");
+            var mark = el("span", "ach_mark");
+            mark.append(iconSvg(item.icon));
+            var copy = el("div", "ach_copy");
+            copy.append(el("h3", "ach_title", item.title));
+            if (item.description) copy.append(el("p", "ach_desc", item.description));
+            copy.append(el("p", "ach_date", unlockLabel(item.unlocked)));
+            tile.append(mark, copy);
+            grid.append(tile);
+        });
+        section.append(grid);
         return section;
     }
 
@@ -217,7 +266,7 @@
     }
 
     function renderBlog(data) {
-        if (!data.blog) return document.createDocumentFragment();
+        if (!sectionOn(data.blog)) return document.createDocumentFragment();
         var section = el("section", "main_section panel");
         section.id = "blog";
         section.append(el("h2", "section_header", data.headings.blog));
@@ -226,7 +275,7 @@
     }
 
     function renderNewsletter(data) {
-        if (!data.newsletter || !data.newsletter.message) return document.createDocumentFragment();
+        if (!sectionOn(data.newsletter) || !data.newsletter.message) return document.createDocumentFragment();
         var section = el("section", "main_section panel");
         section.id = "newsletter";
         section.append(el("h2", "section_header", data.headings.newsletter));
@@ -279,21 +328,144 @@
     function visibleNav(data) {
         return (data.nav || []).filter(function (item) {
             if (item.href === "#projects" && !(data.projects || []).length) return false;
+            if (item.href === "#achievements" && !(data.showcase || []).length) return false;
             if (item.href === "#skills" && !(data.skills || []).length) return false;
             if (item.href === "#experience" && !(data.experience || []).length) return false;
-            if (item.href === "#blog" && !data.blog) return false;
+            if (item.href === "#education" && !(data.education || []).length) return false;
+            if (item.href === "#blog" && !sectionOn(data.blog)) return false;
             if (item.href === "#contact" && !(data.contact || []).length) return false;
             return true;
         });
     }
 
-    function skillList(skills, hidden) {
-        var list = el("ul", "skill_list");
-        if (hidden) list.setAttribute("aria-hidden", "true");
-        skills.forEach(function (skill) {
-            list.append(el("li", "skill_badge", skill));
-        });
-        return list;
+    function skillNames(skills) {
+        return (skills || []).map(skillName).filter(Boolean);
+    }
+
+    function skillName(skill) {
+        if (typeof skill === "string") return skill;
+        if (skill && typeof skill.name === "string") return skill.name;
+        return "";
+    }
+
+    function skillLevel(skill) {
+        if (!skill || typeof skill === "string") return null;
+        var level = Number(skill.level);
+        if (!Number.isInteger(level)) return null;
+        if (level < 1) return 1;
+        if (level > 5) return 5;
+        return level;
+    }
+
+    function playtimeLabel(job) {
+        var parts = [];
+        if (job.type) parts.push(job.type);
+        var range = rangeLabel(job);
+        if (range) parts.push(range);
+        var record = recordLabel(job);
+        if (record) parts.push(record);
+        return parts.join(" \u00b7 ");
+    }
+
+    function rangeLabel(job) {
+        var start = parseMonth(job.start);
+        if (!start) return job.period || "";
+        var end = presentEnd(job) ? null : parseMonth(job.end);
+        var endText = end ? monthName(end.month) + " " + end.year : "Present";
+        return monthName(start.month) + " " + start.year + " \u2013 " + endText;
+    }
+
+    function recordLabel(job) {
+        var months = spanMonths(job);
+        if (!months) return "";
+        return formatDuration(months) + " on record";
+    }
+
+    function spanMonths(job) {
+        var start = parseMonth(job.start);
+        var end = cappedEnd(job);
+        if (!start || !end) return null;
+        var months = monthIndex(end) - monthIndex(start) + 1;
+        if (months < 1) return null;
+        return months;
+    }
+
+    function cappedEnd(job) {
+        var today = currentMonth();
+        if (presentEnd(job)) return today;
+        var end = parseMonth(job.end);
+        if (!end) return null;
+        return monthIndex(end) > monthIndex(today) ? today : end;
+    }
+
+    function presentEnd(job) {
+        return job.end == null || /^present$/i.test(String(job.end));
+    }
+
+    function currentMonth() {
+        var today = new Date();
+        return { year: today.getFullYear(), month: today.getMonth() + 1 };
+    }
+
+    function parseMonth(value) {
+        if (typeof value !== "string") return null;
+        var match = /^(\d{4})-(\d{2})$/.exec(value.trim());
+        if (!match) return null;
+        var year = Number(match[1]);
+        var month = Number(match[2]);
+        if (year < 1900 || year > 2100 || month < 1 || month > 12) return null;
+        return { year: year, month: month };
+    }
+
+    function monthIndex(part) {
+        return part.year * 12 + part.month;
+    }
+
+    function monthName(month) {
+        return ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][month - 1];
+    }
+
+    function formatDuration(months) {
+        if (months < 12) return months + (months === 1 ? " mo" : " mos");
+        var years = Math.floor(months / 12);
+        var rem = months % 12;
+        if (rem === 0) return years + (years === 1 ? " yr" : " yrs");
+        if (rem === 6) return years + ".5 yrs";
+        return years + (years === 1 ? " yr " : " yrs ") + rem + (rem === 1 ? " mo" : " mos");
+    }
+
+    function unlockLabel(value) {
+        var year = typeof value === "number" ? value : parseInt(value, 10);
+        var now = new Date().getFullYear();
+        if (Number.isInteger(year) && year >= 1900 && year <= now) return "Unlocked " + year;
+        return "Unlocked";
+    }
+
+    function iconSvg(name) {
+        var paths = {
+            code: "M8 9 L5 12 L8 15 M16 9 L19 12 L16 15 M13 7 L11 17",
+            flag: "M6 4 V20 M6 5 H16 L13 8.5 L16 12 H6",
+            case: "M8 8 V6.5 H16 V8 M5 8 H19 V19 H5 Z M5 12 H19",
+            study: "M4 8 L12 5 L20 8 L12 11 Z M7 9.5 V15 C9 16.4 15 16.4 17 15 V9.5",
+            bot: "M9 10 H15 V16 H9 Z M12 10 V7 M10 7 H14 M10.5 13 H10.6 M13.5 13 H13.6",
+            data: "M6 17 V12 M12 17 V7 M18 17 V10",
+            web: "M12 5 A7 7 0 1 0 12.01 5 M5 12 H19 M12 5 C10 8 10 16 12 19 M12 5 C14 8 14 16 12 19",
+            shield: "M12 4 L19 7 V12 C19 16 16 18.5 12 20 C8 18.5 5 16 5 12 V7 Z",
+            save: "M6 4 H15 L19 8 V20 H6 Z M9 4 V9 H14 M9 20 V14 H16 V20"
+        };
+        var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("aria-hidden", "true");
+        svg.setAttribute("class", "ach_icon");
+        var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", paths[name] || paths.code);
+        path.setAttribute("fill", "none");
+        path.setAttribute("stroke", "currentColor");
+        path.setAttribute("stroke-width", "1.7");
+        path.setAttribute("stroke-linecap", "round");
+        path.setAttribute("stroke-linejoin", "round");
+        svg.appendChild(path);
+        return svg;
     }
 
     function stat(label, value) {
@@ -378,29 +550,17 @@
         });
     }
 
-    function displayedAge(data) {
-        var manual = data.age;
-        if (typeof data.birthDate !== "string") return manual;
-        var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(data.birthDate);
-        if (!match) return manual;
-        var year = Number(match[1]);
-        var month = Number(match[2]);
-        var day = Number(match[3]);
-        var born = new Date(year, month - 1, day);
-        if (born.getFullYear() !== year || born.getMonth() !== month - 1 || born.getDate() !== day) return manual;
-        var today = new Date();
-        var age = today.getFullYear() - year;
-        var hadBirthday = today.getMonth() > born.getMonth() || (today.getMonth() === born.getMonth() && today.getDate() >= born.getDate());
-        if (!hadBirthday) age -= 1;
-        if (age < 0 || age > 120) return manual;
-        return age;
+    function sectionOn(section) {
+        return !!(section && section.enabled === true);
     }
 
     function displayedYears(data) {
-        var start = data.experienceSinceYear;
-        var now = new Date().getFullYear();
-        if (!Number.isInteger(start) || start < 1900 || start > now) return null;
-        return now - start;
+        var start = parseMonth(data.experienceSince);
+        var today = currentMonth();
+        if (!start) return null;
+        var months = monthIndex(today) - monthIndex(start) + 1;
+        if (months < 1) return null;
+        return formatDuration(months);
     }
 
     function applyBackground(path) {
