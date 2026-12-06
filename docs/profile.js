@@ -72,7 +72,7 @@ window.PROFILE = {
             company: "International retail company",
             period: "Present",
             since: 2023,
-            impact: "Replaced repetitive manual data entry with automation.",
+            impact: "Automated repetitive data entry so batches that took a person most of a day now run in the background.",
             description: "Build internal automation and data tools that cut manual work and catch errors early.",
             achievements: [
                 "Python automation (desktop bots, scrapers)",
