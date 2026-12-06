@@ -36,37 +36,43 @@ window.PROFILE = {
     // Full calendar years before the current year, counted from self-taught study in 2023.
     experienceSinceYear: 2023,
 
+    // level is a relative rank from 1 to 5. Edit it freely.
+    // 4 = fundamentals practiced since 2023. 3 = bootcamp stack. 2 = listed or newer tools.
     skills: [
-        "HTML5",
-        "CSS3",
-        "JavaScript ES6",
-        "React.js",
-        "Node.js",
-        "Express.js",
-        "EJS",
-        "PostgreSQL",
-        "REST APIs",
-        "Git & GitHub",
-        "Bootstrap 5",
-        "Flexbox & Grid",
-        "jQuery",
-        "Web3 Development",
-        "Authentication",
-        "Python",
-        "PyQt6",
-        "Web Scraping & Automation",
-        "Google BigQuery",
-        "SQL",
-        "Google Sheets & Apps Script",
-        "Data Quality & Validation",
-        "Process Automation"
+        { name: "HTML5", level: 4 },
+        { name: "CSS3", level: 4 },
+        { name: "JavaScript ES6", level: 4 },
+        { name: "React.js", level: 3 },
+        { name: "Node.js", level: 3 },
+        { name: "Express.js", level: 3 },
+        { name: "EJS", level: 2 },
+        { name: "PostgreSQL", level: 3 },
+        { name: "REST APIs", level: 3 },
+        { name: "Git & GitHub", level: 3 },
+        { name: "Bootstrap 5", level: 2 },
+        { name: "Flexbox & Grid", level: 3 },
+        { name: "jQuery", level: 2 },
+        { name: "Web3 Development", level: 2 },
+        { name: "Authentication", level: 3 },
+        { name: "Python", level: 2 },
+        { name: "PyQt6", level: 2 },
+        { name: "Web Scraping & Automation", level: 2 },
+        { name: "Google BigQuery", level: 2 },
+        { name: "SQL", level: 3 },
+        { name: "Google Sheets & Apps Script", level: 2 },
+        { name: "Data Quality & Validation", level: 2 },
+        { name: "Process Automation", level: 2 }
     ],
 
+    // `since` is a start year already used on the page. Playtime is current year minus `since`.
+    // `impact` stays qualitative until real figures are added.
     experience: [
         {
             title: "Automation & Data Tools",
             company: "International retail company",
             period: "Present",
+            since: 2023,
+            impact: "Replaced repetitive manual data entry with automation.",
             description: "Build internal automation and data tools that cut manual work and catch errors early.",
             achievements: [
                 "Python automation (desktop bots, scrapers)",
@@ -77,6 +83,8 @@ window.PROFILE = {
             title: "Web Developer",
             company: "Complete Web Development Bootcamp",
             period: "2024 - 2026",
+            since: 2024,
+            impact: "Turned the course into hands-on full-stack projects.",
             description: "Completed comprehensive full-stack web development bootcamp covering modern web technologies. Built 32+ projects including full-stack applications, REST APIs, and React applications. Gained hands-on experience with frontend, backend, databases, and deployment.",
             achievements: [
                 "Built 32+ portfolio projects demonstrating various technologies",
@@ -91,6 +99,8 @@ window.PROFILE = {
             title: "Self-Taught Developer",
             company: "Independent Study",
             period: "2023 - 2026",
+            since: 2023,
+            impact: "Built a foundation in HTML, CSS, and JavaScript.",
             description: "Learned web development fundamentals through self-study, focusing on HTML, CSS, and JavaScript. Built responsive websites and completed coding challenges to strengthen foundational skills.",
             achievements: [
                 "Mastered HTML5 and CSS3 fundamentals",
@@ -103,6 +113,17 @@ window.PROFILE = {
 
     // Public projects only. An empty list hides the Projects section and its nav link.
     projects: [],
+
+    // unlocked is 2023, 2024, or 2026, or omit it.
+    showcase: [
+        { icon: "code", title: "Hello, World", description: "Started coding.", unlocked: 2023 },
+        { icon: "study", title: "Bootcamp Grinder", description: "Completed a full-stack course.", unlocked: 2024 },
+        { icon: "bot", title: "First Bot Shipped", description: "Shipped a desktop automation bot." },
+        { icon: "data", title: "Data Wrangler", description: "Built BigQuery data pipelines." },
+        { icon: "web", title: "Web Crawler", description: "Shipped a web scraper." },
+        { icon: "shield", title: "Safety Net", description: "Added automated error checks." },
+        { icon: "save", title: "Backup Hero", description: "Automated spreadsheet backups." }
+    ],
 
     // Set enabled to true to show this section again.
     blog: {
@@ -132,6 +153,7 @@ window.PROFILE = {
         { label: "Home", href: "#top" },
         { label: "Skills", href: "#skills" },
         { label: "Experience", href: "#experience" },
+        { label: "Achievements", href: "#achievements" },
         { label: "Projects", href: "#projects" },
         { label: "Blog", href: "#blog" },
         { label: "Contact", href: "#contact" }
@@ -140,6 +162,7 @@ window.PROFILE = {
     headings: {
         skills: "Skills",
         experience: "Experience",
+        showcase: "Achievements",
         projects: "Projects",
         blog: "Blog & Journal",
         newsletter: "Stay Updated",

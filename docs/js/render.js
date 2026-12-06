@@ -20,13 +20,13 @@
         document.title = data.documentTitle || data.name;
         setMeta("description", data.description);
         setMeta("author", data.name);
-        setMeta("keywords", ["web developer", "full stack developer", "portfolio", data.name].concat(data.skills || []).join(", "));
+        setMeta("keywords", ["web developer", "portfolio", data.name].concat(skillNames(data.skills)).join(", "));
         applyBackground(data.backgroundImage);
 
         var header = document.getElementById("global_header");
         var footer = document.getElementById("site_footer");
         if (header) header.replaceChildren(renderHeader(data));
-        content.replaceChildren(renderProfile(data), renderSkills(data), renderExperience(data), renderProjects(data), renderBlog(data), renderNewsletter(data), renderContact(data));
+        content.replaceChildren(renderProfile(data), renderSkills(data), renderExperience(data), renderShowcase(data), renderProjects(data), renderBlog(data), renderNewsletter(data), renderContact(data));
         if (footer) footer.replaceChildren(renderFooter(data));
         wirePrint();
     }
@@ -115,30 +115,27 @@
         var skills = data.skills || [];
         if (!skills.length) return document.createDocumentFragment();
 
-        var section = el("section", "skills_panel panel");
+        var section = el("section", "main_section panel");
         section.id = "skills";
-        section.setAttribute("aria-label", data.headings.skills);
-
-        var toolbar = el("div", "skills_toolbar");
-        toolbar.append(el("h2", "section_header", data.headings.skills));
-        var pause = el("button", "conveyor-pause", "Pause");
-        pause.type = "button";
-        pause.setAttribute("aria-pressed", "false");
-        toolbar.append(pause);
-        section.append(toolbar);
-
-        var conveyor = el("div", "skills_conveyor");
-        var track = el("div", "conveyor_track");
-        track.append(skillList(skills, false));
-        track.append(skillList(skills, true));
-        conveyor.append(track);
-        section.append(conveyor);
-
-        pause.addEventListener("click", function () {
-            var paused = conveyor.classList.toggle("is-paused");
-            pause.setAttribute("aria-pressed", paused ? "true" : "false");
-            pause.textContent = paused ? "Play" : "Pause";
+        section.append(el("h2", "section_header", data.headings.skills));
+        var grid = el("ul", "badge_grid");
+        skills.forEach(function (skill) {
+            var name = skillName(skill);
+            if (!name) return;
+            var level = skillLevel(skill);
+            var card = el("li", "skill_badge");
+            card.append(el("span", "skill_badge_name", name));
+            if (level) {
+                card.append(el("span", "skill_level", "Lv. " + level));
+                var xp = el("span", "xp");
+                xp.setAttribute("data-level", String(level));
+                xp.setAttribute("aria-hidden", "true");
+                xp.append(el("span", "xp_fill"));
+                card.append(xp);
+            }
+            grid.append(card);
         });
+        section.append(grid);
         return section;
     }
 
@@ -157,12 +154,18 @@
             var heading = el("span", "exp_heading");
             heading.append(el("span", "exp_title", job.title));
             heading.append(el("span", "exp_company", job.company));
-            heading.append(el("span", "exp_period", job.period));
+            heading.append(el("span", "exp_playtime", playtimeLabel(job)));
             summary.append(heading);
             item.append(summary);
 
             var body = el("div", "exp_content");
             if (job.description) body.append(el("p", "exp_description", job.description));
+            if (job.impact) {
+                var impact = el("p", "exp_impact");
+                impact.append(el("strong", null, "Impact"));
+                impact.append(document.createTextNode(" " + job.impact));
+                body.append(impact);
+            }
             if (job.achievements && job.achievements.length) {
                 var achievements = el("div", "exp_achievements");
                 achievements.append(el("strong", null, data.headings.achievements));
@@ -178,6 +181,33 @@
         });
 
         section.append(timeline);
+        return section;
+    }
+
+    function renderShowcase(data) {
+        var items = data.showcase || [];
+        if (!items.length) return document.createDocumentFragment();
+
+        var section = el("section", "main_section panel");
+        section.id = "achievements";
+        var header = el("div", "showcase_header");
+        header.append(el("h2", "section_header", data.headings.showcase || "Achievements"));
+        header.append(el("p", "showcase_count", items.length + " unlocked"));
+        section.append(header);
+
+        var grid = el("ul", "ach_grid");
+        items.forEach(function (item) {
+            var tile = el("li", "ach_tile");
+            var mark = el("span", "ach_mark");
+            mark.append(iconSvg(item.icon));
+            var copy = el("div", "ach_copy");
+            copy.append(el("h3", "ach_title", item.title));
+            if (item.description) copy.append(el("p", "ach_desc", item.description));
+            copy.append(el("p", "ach_date", unlockLabel(item.unlocked)));
+            tile.append(mark, copy);
+            grid.append(tile);
+        });
+        section.append(grid);
         return section;
     }
 
@@ -280,6 +310,7 @@
     function visibleNav(data) {
         return (data.nav || []).filter(function (item) {
             if (item.href === "#projects" && !(data.projects || []).length) return false;
+            if (item.href === "#achievements" && !(data.showcase || []).length) return false;
             if (item.href === "#skills" && !(data.skills || []).length) return false;
             if (item.href === "#experience" && !(data.experience || []).length) return false;
             if (item.href === "#blog" && !sectionOn(data.blog)) return false;
@@ -288,13 +319,69 @@
         });
     }
 
-    function skillList(skills, hidden) {
-        var list = el("ul", "skill_list");
-        if (hidden) list.setAttribute("aria-hidden", "true");
-        skills.forEach(function (skill) {
-            list.append(el("li", "skill_badge", skill));
-        });
-        return list;
+    function skillNames(skills) {
+        return (skills || []).map(skillName).filter(Boolean);
+    }
+
+    function skillName(skill) {
+        if (typeof skill === "string") return skill;
+        if (skill && typeof skill.name === "string") return skill.name;
+        return "";
+    }
+
+    function skillLevel(skill) {
+        if (!skill || typeof skill === "string") return null;
+        var level = Number(skill.level);
+        if (!Number.isInteger(level)) return null;
+        if (level < 1) return 1;
+        if (level > 5) return 5;
+        return level;
+    }
+
+    function playtimeLabel(job) {
+        var parts = [];
+        if (job.period) parts.push(job.period);
+        var since = Number.isInteger(job.since) ? job.since : null;
+        var now = new Date().getFullYear();
+        if (since && since >= 1900 && since <= now) {
+            var years = now - since;
+            if (years > 0) parts.push(years + (years === 1 ? " yr" : " yrs") + " on record");
+            else parts.push("playing since " + since);
+        } else if (/present/i.test(job.period || "")) {
+            parts.push("currently playing");
+        }
+        return parts.join(" \u00b7 ");
+    }
+
+    function unlockLabel(value) {
+        var year = typeof value === "number" ? value : parseInt(value, 10);
+        if (year === 2023 || year === 2024 || year === 2026) return "Unlocked " + year;
+        return "Unlocked";
+    }
+
+    function iconSvg(name) {
+        var paths = {
+            code: "M8 9 L5 12 L8 15 M16 9 L19 12 L16 15 M13 7 L11 17",
+            study: "M4 8 L12 5 L20 8 L12 11 Z M7 9.5 V15 C9 16.4 15 16.4 17 15 V9.5",
+            bot: "M9 10 H15 V16 H9 Z M12 10 V7 M10 7 H14 M10.5 13 H10.6 M13.5 13 H13.6",
+            data: "M6 17 V12 M12 17 V7 M18 17 V10",
+            web: "M12 5 A7 7 0 1 0 12.01 5 M5 12 H19 M12 5 C10 8 10 16 12 19 M12 5 C14 8 14 16 12 19",
+            shield: "M12 4 L19 7 V12 C19 16 16 18.5 12 20 C8 18.5 5 16 5 12 V7 Z",
+            save: "M6 4 H15 L19 8 V20 H6 Z M9 4 V9 H14 M9 20 V14 H16 V20"
+        };
+        var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("aria-hidden", "true");
+        svg.setAttribute("class", "ach_icon");
+        var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", paths[name] || paths.code);
+        path.setAttribute("fill", "none");
+        path.setAttribute("stroke", "currentColor");
+        path.setAttribute("stroke-width", "1.7");
+        path.setAttribute("stroke-linecap", "round");
+        path.setAttribute("stroke-linejoin", "round");
+        svg.appendChild(path);
+        return svg;
     }
 
     function stat(label, value) {
