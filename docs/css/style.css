@@ -266,6 +266,12 @@ summary {
     font-size: 1.05rem;
 }
 
+.about {
+    margin: 12px 0 0;
+    max-width: 62ch;
+    line-height: 1.55;
+}
+
 .profile_stats {
     display: flex;
     flex-wrap: wrap;

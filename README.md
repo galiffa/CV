@@ -10,7 +10,7 @@ All personal content is in [`docs/profile.js`](docs/profile.js): bio, stats, ski
 
 Link-preview tags in `docs/index.html` do not run JavaScript. If you change the name, title, or short description, update the matching tags in `<head>` as well.
 
-`birthDate` and `experienceSinceYear` drive the age and years-of-experience numbers. Leave `birthDate` empty until the real date is known. The resume link stays hidden until `resume.href` points at a PDF in `docs/`.
+`age` is a plain number. `experienceSinceYear` drives the years-of-experience count. Blog and newsletter stay hidden until their `enabled` flag is true. The resume link stays hidden until `resume.href` points at a PDF in `docs/`.
 
 ## Deploy (GitHub Pages)
 

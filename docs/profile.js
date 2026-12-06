@@ -9,12 +9,14 @@
  *
  * Leave a fact alone until you know the new value. Empty arrays hide
  * their section. Private repositories do not belong in projects.
+ * Do not add private contact details.
  */
 window.PROFILE = {
     name: "Marcus Vahtra",
-    documentTitle: "Marcus Vahtra - Web Developer | Full Stack Development",
-    tagline: "Web Developer | Full Stack Development",
-    description: "Portfolio of Marcus Vahtra, Web Developer | Full Stack Development. View my projects, skills, and experience.",
+    documentTitle: "Marcus Vahtra - Web Developer | Automation & Data Tools",
+    tagline: "Web Developer | Automation & Data Tools",
+    description: "Portfolio of Marcus Vahtra, a web developer who also builds automation and data tools.",
+    about: "I build web projects and work on automation and data tooling alongside them.",
     location: "Vilnius, Lithuania",
     status: "Available for Opportunities",
     canonicalUrl: "https://galiffa.github.io/CV/",
@@ -28,16 +30,11 @@ window.PROFILE = {
     // so the page does not depend on Steam's CDN. Set null to use the flat background.
     backgroundImage: "images/profile-bg.jpg",
 
-    // Age stays 25 until birthDate is set to "YYYY-MM-DD".
-    // A year alone is not enough, because the birthday may not have happened yet.
-    birthDate: null,
-    age: 25,
+    // Plain number. Not calculated.
+    age: 26,
 
-    // Full calendar years before the current year.
-    // The February 2026 site showed 2, which matches a 2024 start:
-    // 2026 - 2024 = 2, and the number becomes 3 in 2027.
-    // Use 2023 if this should count from the self-taught entry instead.
-    experienceSinceYear: 2024,
+    // Full calendar years before the current year, counted from self-taught study in 2023.
+    experienceSinceYear: 2023,
 
     skills: [
         "HTML5",
@@ -54,10 +51,28 @@ window.PROFILE = {
         "Flexbox & Grid",
         "jQuery",
         "Web3 Development",
-        "Authentication"
+        "Authentication",
+        "Python",
+        "PyQt6",
+        "Web Scraping & Automation",
+        "Google BigQuery",
+        "SQL",
+        "Google Sheets & Apps Script",
+        "Data Quality & Validation",
+        "Process Automation"
     ],
 
     experience: [
+        {
+            title: "Automation & Data Tools",
+            company: "International retail company",
+            period: "Present",
+            description: "Build internal automation and data tools that cut manual work and catch errors early.",
+            achievements: [
+                "Python automation (desktop bots, scrapers)",
+                "BigQuery + Google Sheets / Apps Script data pipelines and reporting"
+            ]
+        },
         {
             title: "Web Developer",
             company: "Complete Web Development Bootcamp",
@@ -101,24 +116,22 @@ window.PROFILE = {
         }
     ],
 
+    // Set enabled to true to show this section again.
     blog: {
+        enabled: false,
         empty: "Coming soon! Check back for updates on my projects and thoughts."
     },
 
-    // The old form always told people signup was disabled. It is a note until a real list exists.
+    // Set enabled to true to show this section again.
     newsletter: {
+        enabled: false,
         message: "Newsletter signup is disabled on the static site."
     },
 
-    // href null renders plain text, so "Coming Soon" is not a dead link.
-    // Email and phone are still the placeholders from the previous site.
     contact: [
-        { label: "Email", text: "your.email@example.com", href: "mailto:your.email@example.com" },
         { label: "Location", text: "Vilnius, Lithuania", href: null },
-        { label: "Phone", text: "+1 (555) 123-4567", href: "tel:+15551234567" },
         { label: "GitHub", text: "View Profile", href: "https://github.com/galiffa" },
-        { label: "LinkedIn", text: "Coming Soon", href: null },
-        { label: "Website", text: "Coming Soon", href: null }
+        { label: "LinkedIn", text: "View Profile", href: "https://www.linkedin.com/in/marcus-vahtra-697629393/" }
     ],
 
     // docs/resume.pdf is not in the repo (the old link 404s). Set href to "resume.pdf" after adding the file.

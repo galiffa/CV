@@ -89,10 +89,11 @@
         var name = el("div", "profile_name");
         name.append(el("h1", null, data.name));
         name.append(el("p", "tagline", data.tagline));
+        if (data.about) name.append(el("p", "about", data.about));
         copy.append(name);
 
         var stats = el("div", "profile_stats");
-        stats.append(stat("Age", String(displayedAge(data))));
+        if (data.age != null && data.age !== "") stats.append(stat("Age", String(data.age)));
         var years = displayedYears(data);
         if (years !== null) stats.append(stat("Years Experience", String(years)));
         copy.append(stats);
@@ -217,7 +218,7 @@
     }
 
     function renderBlog(data) {
-        if (!data.blog) return document.createDocumentFragment();
+        if (!sectionOn(data.blog)) return document.createDocumentFragment();
         var section = el("section", "main_section panel");
         section.id = "blog";
         section.append(el("h2", "section_header", data.headings.blog));
@@ -226,7 +227,7 @@
     }
 
     function renderNewsletter(data) {
-        if (!data.newsletter || !data.newsletter.message) return document.createDocumentFragment();
+        if (!sectionOn(data.newsletter) || !data.newsletter.message) return document.createDocumentFragment();
         var section = el("section", "main_section panel");
         section.id = "newsletter";
         section.append(el("h2", "section_header", data.headings.newsletter));
@@ -281,7 +282,7 @@
             if (item.href === "#projects" && !(data.projects || []).length) return false;
             if (item.href === "#skills" && !(data.skills || []).length) return false;
             if (item.href === "#experience" && !(data.experience || []).length) return false;
-            if (item.href === "#blog" && !data.blog) return false;
+            if (item.href === "#blog" && !sectionOn(data.blog)) return false;
             if (item.href === "#contact" && !(data.contact || []).length) return false;
             return true;
         });
@@ -378,22 +379,8 @@
         });
     }
 
-    function displayedAge(data) {
-        var manual = data.age;
-        if (typeof data.birthDate !== "string") return manual;
-        var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(data.birthDate);
-        if (!match) return manual;
-        var year = Number(match[1]);
-        var month = Number(match[2]);
-        var day = Number(match[3]);
-        var born = new Date(year, month - 1, day);
-        if (born.getFullYear() !== year || born.getMonth() !== month - 1 || born.getDate() !== day) return manual;
-        var today = new Date();
-        var age = today.getFullYear() - year;
-        var hadBirthday = today.getMonth() > born.getMonth() || (today.getMonth() === born.getMonth() && today.getDate() >= born.getDate());
-        if (!hadBirthday) age -= 1;
-        if (age < 0 || age > 120) return manual;
-        return age;
+    function sectionOn(section) {
+        return !!(section && section.enabled === true);
     }
 
     function displayedYears(data) {
