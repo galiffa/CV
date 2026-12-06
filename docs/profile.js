@@ -101,20 +101,8 @@ window.PROFILE = {
         }
     ],
 
-    // Public projects only. Copy a block to add another.
-    // Valentine's summary is the description from that repo's README.
-    projects: [
-        {
-            name: "Valentine",
-            year: "2026",
-            summary: "A playful, romantic one-page web card. It opens with a cheeky landing screen (the No button is shy), then reveals a love note, a few reasons, floating hearts, and a Valentine's Day countdown.",
-            tags: ["HTML", "CSS", "JavaScript"],
-            links: [
-                { label: "Live site", href: "https://galiffa.github.io/Valentine/" },
-                { label: "Source", href: "https://github.com/galiffa/Valentine" }
-            ]
-        }
-    ],
+    // Public projects only. An empty list hides the Projects section and its nav link.
+    projects: [],
 
     // Set enabled to true to show this section again.
     blog: {
