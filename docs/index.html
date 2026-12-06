@@ -2,417 +2,69 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- SEO Meta Tags -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#171a21">
+
+    <!--
+      Personal content lives in profile.js. Link previews do not run JavaScript,
+      so keep this title, description, and image aligned with that file.
+    -->
     <title>Marcus Vahtra - Web Developer | Full Stack Development</title>
     <meta name="description" content="Portfolio of Marcus Vahtra, Web Developer | Full Stack Development. View my projects, skills, and experience.">
     <meta name="keywords" content="web developer, full stack developer, portfolio, Marcus Vahtra, HTML5, CSS3, JavaScript ES6, React.js, Node.js, Express.js, EJS, PostgreSQL, REST APIs, Git &amp; GitHub, Bootstrap 5, Flexbox &amp; Grid, jQuery, Web3 Development, Authentication">
     <meta name="author" content="Marcus Vahtra">
-    
-    <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Marcus Vahtra - Portfolio">
-    <meta property="og:description" content="Web Developer | Full Stack Development">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="/images/pfp.jpg">
-    
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Marcus Vahtra - Portfolio">
-    <meta name="twitter:description" content="Web Developer | Full Stack Development">
-    
-    
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://galiffa.github.io/CV/">
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <meta property="og:title" content="Marcus Vahtra - Web Developer | Full Stack Development">
+    <meta property="og:description" content="Portfolio of Marcus Vahtra, Web Developer | Full Stack Development. View my projects, skills, and experience.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://galiffa.github.io/CV/">
+    <meta property="og:site_name" content="Marcus Vahtra">
+    <meta property="og:image" content="https://galiffa.github.io/CV/images/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Marcus Vahtra, Web Developer">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Marcus Vahtra - Web Developer | Full Stack Development">
+    <meta name="twitter:description" content="Portfolio of Marcus Vahtra, Web Developer | Full Stack Development. View my projects, skills, and experience.">
+    <meta name="twitter:image" content="https://galiffa.github.io/CV/images/og.png">
+    <meta name="twitter:image:alt" content="Marcus Vahtra, Web Developer">
+
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="images/pfp.jpg">
-    
+    <link rel="preload" href="images/pfp.jpg" as="image">
     <link rel="stylesheet" href="css/style.css">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Marcus Vahtra",
+        "jobTitle": "Web Developer",
+        "url": "https://galiffa.github.io/CV/",
+        "image": "https://galiffa.github.io/CV/images/pfp.jpg",
+        "homeLocation": {
+            "@type": "Place",
+            "name": "Vilnius, Lithuania"
+        },
+        "sameAs": ["https://github.com/galiffa"]
+    }
+    </script>
 </head>
 <body>
-    <!-- Global Header -->
-    <header id="global_header" role="banner">
-        <nav class="header-nav">
-            <div class="nav-left">
-                <a href="index.html" class="nav-link" aria-label="Home">Home</a>
-                <a href="#experience" class="nav-link" aria-label="Experience">Experience</a>
-                <a href="#blog" class="nav-link" aria-label="Blog">Blog</a>
-                <a href="#contact" class="nav-link" aria-label="Contact">Contact</a>
-            </div>
-            <div class="nav-right">
-                <a href="resume.pdf" download class="nav-link" aria-label="Download Resume">Resume</a>
-                <span class="nav-link">Available for Opportunities</span>
-            </div>
-        </nav>
-    </header>
-
-    <!-- Profile Page -->
-    <div class="profile_page" 
-         style="background-image: url('https://shared.fastly.steamstatic.com/community_assets/images/items/269210/fd8ca0de9b29ee91e2d61d8ffc5de3cd3c178a0a.jpg');">
-        
-        <div class="profile_container">
-            <!-- Profile Header -->
-            <div class="profile_header">
-                <div class="profile_image">
-                    <img id="profile_image" onclick="changeImageRadius(this)" src="images/pfp.jpg" alt="Marcus Vahtra">
-                </div>
-                <div class="profile_header_content">
-                    <div class="profile_name">
-                        <h1>Marcus Vahtra</h1>
-                        <p class="tagline">Web Developer | Full Stack Development</p>
-                    </div>
-                    <div class="profile_stats">
-                        <div class="stat-item">
-                            <span class="stat-label">Age</span>
-                            
-                            <span class="stat-value">25</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-label">Years Experience</span>
-                            <span class="stat-value">2</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Skills Conveyor Belt -->
-            <div class="skills_conveyor">
-                <div class="conveyor_track">
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">HTML5</span>
-                    </div>
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">CSS3</span>
-                    </div>
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">JavaScript ES6</span>
-                    </div>
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">React.js</span>
-                    </div>
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">Node.js</span>
-                    </div>
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">Express.js</span>
-                    </div>
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">EJS</span>
-                    </div>
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">PostgreSQL</span>
-                    </div>
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">REST APIs</span>
-                    </div>
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">Git &amp; GitHub</span>
-                    </div>
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">Bootstrap 5</span>
-                    </div>
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">Flexbox &amp; Grid</span>
-                    </div>
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">jQuery</span>
-                    </div>
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">Web3 Development</span>
-                    </div>
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">Authentication</span>
-                    </div>
-                    
-                    <!-- Duplicate for seamless loop -->
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">HTML5</span>
-                    </div>
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">CSS3</span>
-                    </div>
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">JavaScript ES6</span>
-                    </div>
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">React.js</span>
-                    </div>
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">Node.js</span>
-                    </div>
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">Express.js</span>
-                    </div>
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">EJS</span>
-                    </div>
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">PostgreSQL</span>
-                    </div>
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">REST APIs</span>
-                    </div>
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">Git &amp; GitHub</span>
-                    </div>
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">Bootstrap 5</span>
-                    </div>
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">Flexbox &amp; Grid</span>
-                    </div>
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">jQuery</span>
-                    </div>
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">Web3 Development</span>
-                    </div>
-                    
-                    <div class="skill_badge">
-                        <span class="skill_badge_name">Authentication</span>
-                    </div>
-                    
-                </div>
-            </div>
-
-            <!-- Experience Section -->
-            <div class="main_section" id="experience">
-                <h2 class="section_header">Experience</h2>
-                <div class="experience_timeline">
-                    
-                    <div class="experience_item">
-                        <div class="exp_header">
-                            <div class="exp_header_left">
-                                <h3 class="exp_title">Web Developer</h3>
-                                <span class="exp_company">Complete Web Development Bootcamp</span>
-                                
-                                <span class="exp_period">2024 - 2026</span>
-                            </div>
-                            <button class="exp_toggle" aria-label="Toggle experience details" aria-expanded="false" data-index="0">
-                                <span class="exp_toggle_icon">▼</span>
-                            </button>
-                        </div>
-                        <div class="exp_content" id="exp-content-0" style="display: none;">
-                            <p class="exp_description">Completed comprehensive full-stack web development bootcamp covering modern web technologies. Built 32+ projects including full-stack applications, REST APIs, and React applications. Gained hands-on experience with frontend, backend, databases, and deployment.</p>
-                            <div class="exp_achievements">
-                                <strong>Achievements:</strong>
-                                <ul>
-                                    
-                                    <li>Built 32+ portfolio projects demonstrating various technologies</li>
-                                    
-                                    <li>Developed React applications using Hooks and modern patterns</li>
-                                    
-                                    <li>Created full-stack applications with Node.js, Express, and PostgreSQL</li>
-                                    
-                                    <li>Implemented REST APIs with authentication and database integration</li>
-                                    
-                                    <li>Explored Web3 development and blockchain concepts</li>
-                                    
-                                    <li>Deployed projects using GitHub Pages and other platforms</li>
-                                    
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="experience_item">
-                        <div class="exp_header">
-                            <div class="exp_header_left">
-                                <h3 class="exp_title">Self-Taught Developer</h3>
-                                <span class="exp_company">Independent Study</span>
-                                
-                                <span class="exp_period">2023 - 2026</span>
-                            </div>
-                            <button class="exp_toggle" aria-label="Toggle experience details" aria-expanded="false" data-index="1">
-                                <span class="exp_toggle_icon">▼</span>
-                            </button>
-                        </div>
-                        <div class="exp_content" id="exp-content-1" style="display: none;">
-                            <p class="exp_description">Learned web development fundamentals through self-study, focusing on HTML, CSS, and JavaScript. Built responsive websites and completed coding challenges to strengthen foundational skills.</p>
-                            <div class="exp_achievements">
-                                <strong>Achievements:</strong>
-                                <ul>
-                                    
-                                    <li>Mastered HTML5 and CSS3 fundamentals</li>
-                                    
-                                    <li>Developed proficiency in JavaScript ES6</li>
-                                    
-                                    <li>Built responsive layouts using Flexbox and Grid</li>
-                                    
-                                    <li>Completed numerous coding challenges and exercises</li>
-                                    
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    
-                </div>
-            </div>
-
-            <!-- Blog Section -->
-            <div class="main_section" id="blog">
-                <h2 class="section_header">Blog & Journal</h2>
-                <div class="blog_posts">
-                    <p class="blog_empty">Coming soon! Check back for updates on my projects and thoughts.</p>
-                </div>
-            </div>
-
-            <!-- Newsletter Section -->
-            <div class="main_section" id="newsletter">
-                <h2 class="section_header">Stay Updated</h2>
-                <form id="newsletter-form" class="newsletter_form" aria-label="Newsletter subscription">
-                    <div class="form_group">
-                        <label for="newsletter-email" class="sr-only">Email Address</label>
-                        <input 
-                            type="email" 
-                            id="newsletter-email" 
-                            name="email" 
-                            placeholder="Enter your email" 
-                            required
-                            aria-required="true"
-                            aria-label="Email address for newsletter">
-                        <button type="submit" aria-label="Subscribe to newsletter">Subscribe</button>
-                    </div>
-                    <p class="newsletter_message" id="newsletter-message" role="status" aria-live="polite"></p>
-                </form>
-            </div>
-
-            <!-- Contact Section -->
-            <div class="main_section" id="contact">
-                <h2 class="section_header">Contact</h2>
-                <div class="contact_grid">
-                    <div class="contact_item">
-                        <span class="contact_label">Email</span>
-                        <a href="mailto:your.email@example.com" class="contact_value">your.email@example.com</a>
-                    </div>
-                    <div class="contact_item">
-                        <span class="contact_label">Location</span>
-                        <span class="contact_value">Vilnius, Lithuania</span>
-                    </div>
-                    <div class="contact_item">
-                        <span class="contact_label">Phone</span>
-                        <a href="tel:+1 (555) 123-4567" class="contact_value">+1 (555) 123-4567</a>
-                    </div>
-                    <div class="contact_item">
-                        <span class="contact_label">GitHub</span>
-                        <a href="https://github.com/galiffa" target="_blank" class="contact_value">View Profile</a>
-                    </div>
-                    <div class="contact_item">
-                        <span class="contact_label">LinkedIn</span>
-                        <span class="contact_value disabled">Coming Soon</span>
-                    </div>
-                    <div class="contact_item">
-                        <span class="contact_label">Website</span>
-                        <span class="contact_value disabled">Coming Soon</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header id="global_header"></header>
+    <div class="profile_page">
+        <main id="content" class="profile_container" tabindex="-1">
+            <p class="static-fallback">Marcus Vahtra. Web Developer | Full Stack Development. Vilnius, Lithuania. <a href="https://github.com/galiffa">GitHub</a></p>
+        </main>
     </div>
-
-    <footer id="site_footer">
-        <div class="footer_content">
-            <div class="footer_section">
-                <p class="footer_copyright">&copy; 2026 Marcus Vahtra. All rights reserved.</p>
-            </div>
-            <div class="footer_section">
-                <div class="footer_links">
-                    <a href="#experience" class="footer_link">Experience</a>
-                    <a href="#blog" class="footer_link">Blog</a>
-                    <a href="#contact" class="footer_link">Contact</a>
-                    
-                    <a href="https://github.com/galiffa" target="_blank" class="footer_link">GitHub</a>
-                    
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        function changeImageRadius(img) {
-            const currentRadius = window.getComputedStyle(img).borderRadius;
-            if (currentRadius === "50%") {
-                img.style.borderRadius = "0%";
-            } else {
-                img.style.borderRadius = "50%";
-            }
-        }
-
-        // Experience toggle functionality
-        document.querySelectorAll('.exp_toggle').forEach(button => {
-            button.addEventListener('click', () => {
-                const index = button.getAttribute('data-index');
-                const content = document.getElementById(`exp-content-${index}`);
-                const isExpanded = button.getAttribute('aria-expanded') === 'true';
-                
-                if (isExpanded) {
-                    content.style.display = 'none';
-                    button.setAttribute('aria-expanded', 'false');
-                } else {
-                    content.style.display = 'block';
-                    button.setAttribute('aria-expanded', 'true');
-                }
-            });
-        });
-
-        // Newsletter form
-        document.getElementById('newsletter-form')?.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const email = document.getElementById('newsletter-email').value;
-            const messageEl = document.getElementById('newsletter-message');
-
-            if (true) {
-                messageEl.textContent = 'Newsletter signup is disabled on the static site.';
-                messageEl.style.color = '#c7d5e0';
-                return;
-            }
-            
-            try {
-                const response = await fetch('/newsletter', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email })
-                });
-                
-                const data = await response.json();
-                messageEl.textContent = data.message || 'Thank you for subscribing!';
-                messageEl.style.color = '#66c0f4';
-                document.getElementById('newsletter-email').value = '';
-            } catch (error) {
-                messageEl.textContent = 'Error subscribing. Please try again.';
-                messageEl.style.color = '#ff6b6b';
-            }
-        });
-
-    </script>
+    <footer id="site_footer"></footer>
+    <script src="profile.js"></script>
+    <script src="js/render.js"></script>
 </body>
 </html>
