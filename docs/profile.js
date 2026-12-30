@@ -234,8 +234,7 @@ window.PROFILE = {
         { label: "Experience", href: "#experience" },
         { label: "Achievements", href: "#achievements" },
         { label: "Education", href: "#education" },
-        { label: "Blog", href: "#blog" },
-        { label: "Contact", href: "#contact" }
+        { label: "Blog", href: "#blog" }
     ],
 
     headings: {
@@ -247,7 +246,6 @@ window.PROFILE = {
         projects: "Projects",
         blog: "Blog & Journal",
         newsletter: "Stay Updated",
-        contact: "Contact",
         achievements: "Achievements:"
     }
 };

@@ -26,7 +26,7 @@
         var header = document.getElementById("global_header");
         var footer = document.getElementById("site_footer");
         if (header) header.replaceChildren(renderHeader(data));
-        content.replaceChildren(renderProfile(data), renderActivity(data), renderProjects(data), renderSkills(data), renderExperience(data), renderShowcase(data), renderEducation(data), renderBlog(data), renderNewsletter(data), renderContact(data));
+        content.replaceChildren(renderProfile(data), renderActivity(data), renderProjects(data), renderSkills(data), renderExperience(data), renderShowcase(data), renderEducation(data), renderBlog(data), renderNewsletter(data));
         if (footer) footer.replaceChildren(renderFooter(data));
         wirePrint();
         wireSkillsMarquee();
@@ -139,16 +139,43 @@
         if (data.resume && safeUrl(data.resume.href)) {
             var resume = link(data.resume.href, "Resume PDF", "profile_action is-primary");
             resume.setAttribute("download", "");
+            resume.prepend(actionIcon("resume"));
             actions.append(resume);
         }
         ["GitHub", "LinkedIn"].forEach(function (label) {
             var item = (data.contact || []).find(function (entry) {
                 return entry && entry.label === label && safeUrl(entry.href);
             });
-            if (item) actions.append(link(item.href, label, "profile_action"));
+            if (item) {
+                var action = link(item.href, label, "profile_action");
+                action.prepend(actionIcon("external"));
+                actions.append(action);
+            }
         });
         if (actions.childNodes.length) side.append(actions);
         return side.childNodes.length ? side : null;
+    }
+
+    function actionIcon(kind) {
+        var paths = {
+            resume: "M12 4 V15 M7 10 L12 15 L17 10 M5 19 H19",
+            external: "M14 4 H20 V10 M20 4 L11 13 M18 14 V20 H4 V6 H10"
+        };
+        var ns = "http://www.w3.org/2000/svg";
+        var svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("class", "profile_action_icon");
+        svg.setAttribute("aria-hidden", "true");
+        svg.setAttribute("focusable", "false");
+        var path = document.createElementNS(ns, "path");
+        path.setAttribute("d", paths[kind]);
+        path.setAttribute("fill", "none");
+        path.setAttribute("stroke", "currentColor");
+        path.setAttribute("stroke-width", "1.7");
+        path.setAttribute("stroke-linecap", "round");
+        path.setAttribute("stroke-linejoin", "round");
+        svg.appendChild(path);
+        return svg;
     }
 
     function flagIcon() {
@@ -526,43 +553,12 @@
         return section;
     }
 
-    function renderContact(data) {
-        var people = data.contact || [];
-        if (!people.length) return document.createDocumentFragment();
-        var section = el("section", "main_section panel");
-        section.id = "contact";
-        section.append(el("h2", "section_header", data.headings.contact));
-        var grid = el("div", "contact_grid");
-        people.forEach(function (item) {
-            var card = el("div", "contact_item");
-            card.append(el("span", "contact_label", item.label));
-            var href = safeUrl(item.href);
-            if (href) card.append(link(href, item.text, "contact_value"));
-            else card.append(el("span", "contact_value is-disabled", item.text));
-            grid.append(card);
-        });
-        section.append(grid);
-        return section;
-    }
-
     function renderFooter(data) {
         var wrap = el("div", "footer_content");
         var year = new Date().getFullYear();
-        wrap.append(el("p", "footer_copyright", "\u00A9 " + year + " " + data.name + ". All rights reserved."));
-        var list = el("ul", "footer_links");
-        visibleNav(data).forEach(function (item) {
-            if (item.href === "#top") return;
-            var li = el("li");
-            li.append(link(item.href, item.label, "footer_link"));
-            list.append(li);
-        });
-        var github = (data.contact || []).find(function (item) { return item.label === "GitHub" && safeUrl(item.href); });
-        if (github) {
-            var li = el("li");
-            li.append(link(github.href, "GitHub", "footer_link"));
-            list.append(li);
-        }
-        wrap.append(list);
+        var text = "© " + year + " " + data.name;
+        if (data.location) text += " · " + String(data.location).split(",")[0].trim();
+        wrap.append(el("p", "footer_copyright", text));
         return wrap;
     }
 
@@ -579,7 +575,7 @@
             if (item.href === "#experience" && !(data.experience || []).length) return false;
             if (item.href === "#education" && !(data.education || []).length) return false;
             if (item.href === "#blog" && !sectionOn(data.blog)) return false;
-            if (item.href === "#contact" && !(data.contact || []).length) return false;
+            if (item.href === "#contact") return false;
             return true;
         });
     }
