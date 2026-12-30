@@ -95,15 +95,17 @@
         var copy = el("div", "profile_header_content");
         var name = el("div", "profile_name");
         name.append(el("h1", null, data.name));
-        if (data.tagline) name.append(el("p", "tagline", data.tagline));
+        var meta = el("div", "profile_meta");
+        if (data.tagline) meta.append(el("p", "tagline", data.tagline));
         if (data.location) {
             var location = el("p", "profile_location");
             location.append(flagIcon());
             location.append(document.createTextNode(data.location));
-            name.append(location);
+            meta.append(location);
         }
-        if (data.about) name.append(el("p", "about", data.about));
+        if (meta.childNodes.length) name.append(meta);
         copy.append(name);
+        if (data.about) copy.append(el("p", "about", data.about));
 
         var stats = el("dl", "profile_stats");
         if (data.age != null && data.age !== "") stats.append(stat("Age", String(data.age)));
@@ -221,15 +223,12 @@
 
     function xpMeter(rank) {
         var wrap = el("div", "xp_meter");
-        var caption = el("p", "xp_meter_label");
-        caption.append(el("span", null, rank.label));
-        caption.append(el("span", null, Math.round(rank.progress * 100) + "% XP"));
         var bar = el("span", "xp_meter_bar");
         bar.setAttribute("aria-hidden", "true");
         var fill = el("span", "xp_meter_fill");
         fill.style.setProperty("width", Math.round(rank.progress * 100) + "%");
         bar.append(fill);
-        wrap.append(caption, bar);
+        wrap.append(el("span", "xp_meter_label", rank.label), bar, el("span", "xp_meter_label", Math.round(rank.progress * 100) + "% XP"));
         return wrap;
     }
 
