@@ -229,11 +229,11 @@ window.PROFILE = {
 
     nav: [
         { label: "Home", href: "#top" },
+        { label: "Projects", href: "#projects" },
         { label: "Skills", href: "#skills" },
         { label: "Experience", href: "#experience" },
-        { label: "Education", href: "#education" },
         { label: "Achievements", href: "#achievements" },
-        { label: "Projects", href: "#projects" },
+        { label: "Education", href: "#education" },
         { label: "Blog", href: "#blog" },
         { label: "Contact", href: "#contact" }
     ],

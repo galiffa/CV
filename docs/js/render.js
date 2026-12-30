@@ -26,7 +26,7 @@
         var header = document.getElementById("global_header");
         var footer = document.getElementById("site_footer");
         if (header) header.replaceChildren(renderHeader(data));
-        content.replaceChildren(renderProfile(data), renderActivity(data), renderSkills(data), renderExperience(data), renderEducation(data), renderShowcase(data), renderProjects(data), renderBlog(data), renderNewsletter(data), renderContact(data));
+        content.replaceChildren(renderProfile(data), renderActivity(data), renderProjects(data), renderSkills(data), renderExperience(data), renderShowcase(data), renderEducation(data), renderBlog(data), renderNewsletter(data), renderContact(data));
         if (footer) footer.replaceChildren(renderFooter(data));
         wirePrint();
         wireSkillsMarquee();
@@ -95,29 +95,78 @@
         var copy = el("div", "profile_header_content");
         var name = el("div", "profile_name");
         name.append(el("h1", null, data.name));
-        name.append(el("p", "tagline", data.tagline));
+        if (data.tagline) name.append(el("p", "tagline", data.tagline));
+        if (data.location) {
+            var location = el("p", "profile_location");
+            location.append(flagIcon());
+            location.append(document.createTextNode(data.location));
+            name.append(location);
+        }
         if (data.about) name.append(el("p", "about", data.about));
         copy.append(name);
 
-        var stats = el("div", "profile_stats");
+        var stats = el("dl", "profile_stats");
         if (data.age != null && data.age !== "") stats.append(stat("Age", String(data.age)));
         var years = displayedYears(data);
         if (years !== null) stats.append(stat("Years Experience", String(years)));
-        copy.append(stats);
+        var projectCount = (data.projects || []).length;
+        if (projectCount) stats.append(stat("Projects", String(projectCount)));
+        var achievementCount = (data.showcase || []).length;
+        if (achievementCount) stats.append(stat("Achievements", String(achievementCount)));
+        if (stats.childNodes.length) copy.append(stats);
 
         if (rank) copy.append(xpMeter(rank));
 
+        section.append(portrait, copy);
+
+        var side = profileSide(data);
+        if (side) section.append(side);
+        return section;
+    }
+
+    function profileSide(data) {
+        var side = el("div", "profile_header_side");
         if (data.status) {
             var status = el("p", "status");
             var dot = el("span", "status-dot");
             dot.setAttribute("aria-hidden", "true");
             status.append(dot);
             status.append(document.createTextNode(data.status));
-            copy.append(status);
+            side.append(status);
         }
 
-        section.append(portrait, copy);
-        return section;
+        var actions = el("div", "profile_actions");
+        if (data.resume && safeUrl(data.resume.href)) {
+            var resume = link(data.resume.href, "Resume PDF", "profile_action is-primary");
+            resume.setAttribute("download", "");
+            actions.append(resume);
+        }
+        ["GitHub", "LinkedIn"].forEach(function (label) {
+            var item = (data.contact || []).find(function (entry) {
+                return entry && entry.label === label && safeUrl(entry.href);
+            });
+            if (item) actions.append(link(item.href, label, "profile_action"));
+        });
+        if (actions.childNodes.length) side.append(actions);
+        return side.childNodes.length ? side : null;
+    }
+
+    function flagIcon() {
+        var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 18 12");
+        svg.setAttribute("class", "profile_flag");
+        svg.setAttribute("aria-hidden", "true");
+        svg.setAttribute("focusable", "false");
+        [["#c8a83c", 0], ["#3f7d4e", 4], ["#a8443c", 8]].forEach(function (stripe) {
+            var rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+            rect.setAttribute("x", "0");
+            rect.setAttribute("y", String(stripe[1]));
+            rect.setAttribute("width", "18");
+            rect.setAttribute("height", "4");
+            rect.setAttribute("fill", stripe[0]);
+            svg.appendChild(rect);
+        });
+        return svg;
     }
 
     function steamRank(data) {
@@ -889,8 +938,8 @@
 
     function stat(label, value) {
         var item = el("div", "stat-item");
-        item.append(el("span", "stat-label", label));
-        item.append(el("span", "stat-value", value));
+        item.append(el("dt", "stat-label", label));
+        item.append(el("dd", "stat-value", value));
         return item;
     }
 
